@@ -1448,7 +1448,7 @@ body.lightbox-open {
 .sell-hero__bg {
   position: absolute;
   inset: 0;
-  background: url('assets/images/finance-hero.jpg') center 40% / cover no-repeat;
+  background: url('assets/images/saelg/hero.jpg') center 40% / cover no-repeat;
   filter: contrast(1.08) brightness(0.45) saturate(0.8);
   transform: scale(1.05);
 }
