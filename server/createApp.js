@@ -596,7 +596,7 @@ function createApp({ serveStatic = true } = {}) {
   async function serveIndex(_req, res) {
     try {
       let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-      const products = getPublicProducts(await readAndMigrateProducts()).slice(0, 5);
+      const products = getPublicProducts(await readAndMigrateProducts()).slice(0, 4);
       const bootstrap = `<script>window.__CAROUSEL_PRODUCTS__=${JSON.stringify(products)};</script>`;
       html = html.replace('<!-- carousel-bootstrap -->', bootstrap);
       res.type('html').send(html);

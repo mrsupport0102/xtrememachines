@@ -7,34 +7,41 @@ let products = [];
 function getItemsPerView() {
   if (window.innerWidth <= 480) return 1;
   if (window.innerWidth <= 768) return 2;
-  if (window.innerWidth <= 1024) return 3;
-  return 4;
+  if (window.innerWidth <= 1024) return 2;
+  return 3;
 }
 
-function createCarousel({ trackEl, dotsEl, prevEl, nextEl, items, maxItems = 8, autoPlayMs = 5000 }) {
+function createCarousel({ trackEl, dotsEl, prevEl, nextEl, items, maxItems = 4, autoPlayMs = 5000 }) {
   const subset = items.slice(0, maxItems);
   let currentIndex = 0;
   let itemsPerView = getItemsPerView();
   let autoPlay = null;
   let paused = false;
+  let isResetting = false;
   const gap = 24;
   const wrapperEl = trackEl.closest('.carousel-wrapper');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const shouldAutoPlay = autoPlayMs > 0 && !prefersReducedMotion;
 
   function render() {
-    trackEl.innerHTML = subset.map(p => productCardHTML(p)).join('');
+    const cards = subset.map(p => productCardHTML(p)).join('');
+    trackEl.innerHTML = cards + cards;
   }
 
   function getMaxIndex() {
     return Math.max(0, subset.length - itemsPerView);
   }
 
+  function getDotIndex() {
+    return currentIndex % subset.length;
+  }
+
   function renderDots() {
     if (!dotsEl) return;
+    const dotIndex = Math.min(getDotIndex(), getMaxIndex());
     const totalDots = getMaxIndex() + 1;
     dotsEl.innerHTML = Array.from({ length: totalDots }, (_, i) =>
-      `<button class="carousel-dot${i === currentIndex ? ' carousel-dot--active' : ''}" data-index="${i}" aria-label="Slide ${i + 1}"></button>`
+      `<button class="carousel-dot${i === dotIndex ? ' carousel-dot--active' : ''}" data-index="${i}" aria-label="Slide ${i + 1}"></button>`
     ).join('');
 
     dotsEl.querySelectorAll('.carousel-dot').forEach(dot => {
@@ -46,27 +53,49 @@ function createCarousel({ trackEl, dotsEl, prevEl, nextEl, items, maxItems = 8, 
     });
   }
 
-  function update() {
+  function update(instant = false) {
     const card = trackEl.querySelector('.product-card');
     if (!card) return;
     const cardWidth = card.getBoundingClientRect().width + gap;
+    trackEl.style.transition = instant ? 'none' : '';
     trackEl.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+    if (instant) {
+      void trackEl.offsetWidth;
+      trackEl.style.transition = '';
+    }
     renderDots();
   }
 
   function scheduleUpdate() {
     requestAnimationFrame(() => {
-      requestAnimationFrame(update);
+      requestAnimationFrame(() => update());
     });
   }
 
+  function resetToStart() {
+    isResetting = false;
+    currentIndex = 0;
+    update(true);
+  }
+
   function next() {
-    currentIndex = currentIndex >= getMaxIndex() ? 0 : currentIndex + 1;
+    if (isResetting) return;
+    currentIndex += 1;
     update();
+
+    if (currentIndex >= subset.length) {
+      isResetting = true;
+      trackEl.addEventListener('transitionend', resetToStart, { once: true });
+    }
   }
 
   function prev() {
-    currentIndex = currentIndex <= 0 ? getMaxIndex() : currentIndex - 1;
+    if (isResetting) return;
+    if (currentIndex <= 0) {
+      currentIndex = subset.length;
+      update(true);
+    }
+    currentIndex -= 1;
     update();
   }
 
@@ -122,7 +151,8 @@ function createCarousel({ trackEl, dotsEl, prevEl, nextEl, items, maxItems = 8, 
 
   function onResize() {
     itemsPerView = getItemsPerView();
-    currentIndex = Math.min(currentIndex, getMaxIndex());
+    currentIndex = currentIndex % subset.length;
+    isResetting = false;
     scheduleUpdate();
   }
 
@@ -150,7 +180,7 @@ async function init() {
   const trackEl = document.getElementById('carouselTrack');
   if (!trackEl) return;
 
-  products = await loadNewestProducts(8);
+  products = await loadNewestProducts(4);
 
   if (!products.length && Array.isArray(window.__CAROUSEL_PRODUCTS__) && window.__CAROUSEL_PRODUCTS__.length) {
     products = window.__CAROUSEL_PRODUCTS__;
@@ -173,7 +203,7 @@ async function init() {
     prevEl: document.getElementById('prevBtn'),
     nextEl: document.getElementById('nextBtn'),
     items: products,
-    maxItems: 8,
+    maxItems: 4,
     autoPlayMs: 4500,
   });
 
