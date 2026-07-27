@@ -23,7 +23,8 @@
     "image": "https://x-m.dk/bike_images/654/654-2018-flsb-sport-glide-kess-tech-771438.JPG",
     "status": "available",
     "createdAt": "2026-05-25T13:54:10.961Z",
-    "updatedAt": "2026-05-25T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 40
   },
   {
     "id": "652",
@@ -49,7 +50,8 @@
     "image": "https://x-m.dk/bike_images/652/652-2008-vrscdx-nrs-custom-456303.JPG",
     "status": "available",
     "createdAt": "2026-05-26T13:54:10.961Z",
-    "updatedAt": "2026-05-26T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 39
   },
   {
     "id": "651",
@@ -75,7 +77,8 @@
     "image": "https://x-m.dk/bike_images/651/651-2010-xl-iron-644765.JPG",
     "status": "available",
     "createdAt": "2026-05-27T13:54:10.961Z",
-    "updatedAt": "2026-05-27T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 38
   },
   {
     "id": "650",
@@ -101,7 +104,8 @@
     "image": "https://x-m.dk/bike_images/650/650-2008-vrscdx-nrs-custom-222637.JPG",
     "status": "available",
     "createdAt": "2026-05-28T13:54:10.961Z",
-    "updatedAt": "2026-05-28T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 37
   },
   {
     "id": "649",
@@ -127,7 +131,8 @@
     "image": "https://x-m.dk/bike_images/649/649-2011-fxdb-street-bob-custom-199711.JPG",
     "status": "available",
     "createdAt": "2026-05-29T13:54:10.961Z",
-    "updatedAt": "2026-05-29T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 36
   },
   {
     "id": "648",
@@ -153,7 +158,8 @@
     "image": "https://x-m.dk/bike_images/648/648-2000-fxstb-custom-953415.JPG",
     "status": "available",
     "createdAt": "2026-05-30T13:54:10.961Z",
-    "updatedAt": "2026-05-30T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 35
   },
   {
     "id": "569",
@@ -179,7 +185,8 @@
     "image": "https://x-m.dk/bike_images/569/569-2023-fxlrst-low-rider-st-jh-130355.JPG",
     "status": "available",
     "createdAt": "2026-05-31T13:54:10.961Z",
-    "updatedAt": "2026-05-31T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 34
   },
   {
     "id": "647",
@@ -205,7 +212,8 @@
     "image": "https://x-m.dk/bike_images/647/647-2017-flhxs-sgs-jh-616975.JPG",
     "status": "available",
     "createdAt": "2026-06-01T13:54:10.961Z",
-    "updatedAt": "2026-06-01T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 33
   },
   {
     "id": "646",
@@ -231,7 +239,8 @@
     "image": "https://x-m.dk/bike_images/646/646-1992-flstc-custom-726620.JPG",
     "status": "available",
     "createdAt": "2026-06-02T13:54:10.961Z",
-    "updatedAt": "2026-06-02T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 32
   },
   {
     "id": "645",
@@ -257,7 +266,8 @@
     "image": "https://x-m.dk/bike_images/645/645-2014-xl-iron-xtreme-edition-984772.JPG",
     "status": "available",
     "createdAt": "2026-06-03T13:54:10.961Z",
-    "updatedAt": "2026-06-03T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 31
   },
   {
     "id": "643",
@@ -283,7 +293,8 @@
     "image": "https://x-m.dk/bike_images/643/643-2018-xl-1200-ns-iron-892725.JPG",
     "status": "available",
     "createdAt": "2026-06-04T13:54:10.961Z",
-    "updatedAt": "2026-06-04T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 30
   },
   {
     "id": "642",
@@ -309,7 +320,8 @@
     "image": "https://x-m.dk/bike_images/642/642-2020-fxlrs-low-rider-s-cs-114-m8-398134.JPG",
     "status": "available",
     "createdAt": "2026-06-05T13:54:10.961Z",
-    "updatedAt": "2026-06-05T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 29
   },
   {
     "id": "641",
@@ -335,7 +347,8 @@
     "image": "https://x-m.dk/bike_images/641/641-2017-xl-iron-custom-519014.JPG",
     "status": "available",
     "createdAt": "2026-06-06T13:54:10.961Z",
-    "updatedAt": "2026-06-06T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 28
   },
   {
     "id": "640",
@@ -361,7 +374,8 @@
     "image": "https://x-m.dk/bike_images/640/640-2016-flhxs-sgs-jh-118680.JPG",
     "status": "available",
     "createdAt": "2026-06-07T13:54:10.961Z",
-    "updatedAt": "2026-06-07T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 27
   },
   {
     "id": "529",
@@ -387,7 +401,8 @@
     "image": "https://x-m.dk/bike_images/529/529-2013-xl-iron-524171.JPG",
     "status": "available",
     "createdAt": "2026-06-08T13:54:10.961Z",
-    "updatedAt": "2026-06-08T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 26
   },
   {
     "id": "570",
@@ -413,7 +428,8 @@
     "image": "https://x-m.dk/bike_images/570/570-2016-fxdb-street-bob-custom-785616.JPG",
     "status": "available",
     "createdAt": "2026-06-09T13:54:10.961Z",
-    "updatedAt": "2026-06-09T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 25
   },
   {
     "id": "608",
@@ -439,7 +455,8 @@
     "image": "https://x-m.dk/bike_images/608/608-2007-flstc-heritage-classic-jh-758977.JPG",
     "status": "available",
     "createdAt": "2026-06-10T13:54:10.961Z",
-    "updatedAt": "2026-06-10T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 24
   },
   {
     "id": "639",
@@ -465,7 +482,8 @@
     "image": "https://x-m.dk/bike_images/639/639-2019-fxbb-sb-custom-m8-107-853720.JPG",
     "status": "available",
     "createdAt": "2026-06-11T13:54:10.961Z",
-    "updatedAt": "2026-06-11T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 23
   },
   {
     "id": "522",
@@ -491,7 +509,8 @@
     "image": "https://x-m.dk/bike_images/522/522-1999-fxdl-dyna-lowrider-432651.JPG",
     "status": "available",
     "createdAt": "2026-06-12T13:54:10.961Z",
-    "updatedAt": "2026-06-12T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 22
   },
   {
     "id": "636",
@@ -517,7 +536,8 @@
     "image": "https://x-m.dk/bike_images/636/636-2017-flhxs-sgs-107-m8-bakgear-108971.JPG",
     "status": "available",
     "createdAt": "2026-06-13T13:54:10.961Z",
-    "updatedAt": "2026-06-13T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 21
   },
   {
     "id": "386",
@@ -543,7 +563,8 @@
     "image": "https://x-m.dk/bike_images/386/386-2021-pan-america-475426.JPG",
     "status": "available",
     "createdAt": "2026-06-14T13:54:10.961Z",
-    "updatedAt": "2026-06-14T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 20
   },
   {
     "id": "632",
@@ -569,7 +590,8 @@
     "image": "https://x-m.dk/bike_images/632/632-2006-flstfi-fat-boy-ltd-paint-set-989637.JPG",
     "status": "available",
     "createdAt": "2026-06-15T13:54:10.961Z",
-    "updatedAt": "2026-06-15T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 19
   },
   {
     "id": "631",
@@ -595,7 +617,8 @@
     "image": "https://x-m.dk/bike_images/631/631-2014-fxsb-breakout-xtreme-edition-530047.JPG",
     "status": "available",
     "createdAt": "2026-06-16T13:54:10.961Z",
-    "updatedAt": "2026-06-16T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 18
   },
   {
     "id": "627",
@@ -621,7 +644,8 @@
     "image": "https://x-m.dk/bike_images/627/627-2000-buell-x1-lightning-678692.JPG",
     "status": "available",
     "createdAt": "2026-06-17T13:54:10.961Z",
-    "updatedAt": "2026-06-17T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 17
   },
   {
     "id": "625",
@@ -647,7 +671,8 @@
     "image": "https://x-m.dk/bike_images/625/625-2012-xl-iron-custom-647656.JPG",
     "status": "available",
     "createdAt": "2026-06-18T13:54:10.961Z",
-    "updatedAt": "2026-06-18T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 16
   },
   {
     "id": "623",
@@ -673,7 +698,8 @@
     "image": "https://x-m.dk/bike_images/623/623-2018-fxdb-street-bob-681071.JPG",
     "status": "available",
     "createdAt": "2026-06-19T13:54:10.961Z",
-    "updatedAt": "2026-06-19T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 15
   },
   {
     "id": "621",
@@ -707,7 +733,8 @@
     "image": "https://x-m.dk/bike_images/621/621-2014-xl-iron-xtreme-edition-344767.JPG",
     "status": "available",
     "createdAt": "2026-06-20T13:54:10.961Z",
-    "updatedAt": "2026-06-20T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 14
   },
   {
     "id": "506",
@@ -733,7 +760,8 @@
     "image": "https://x-m.dk/bike_images/506/506-2013-fxdf-fat-bob-custom-976227.JPG",
     "status": "available",
     "createdAt": "2026-06-21T13:54:10.961Z",
-    "updatedAt": "2026-06-21T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 13
   },
   {
     "id": "612",
@@ -759,7 +787,8 @@
     "image": "https://x-m.dk/bike_images/612/612-2010-vrscdx-nrs-custom-840046.JPG",
     "status": "available",
     "createdAt": "2026-06-22T13:54:10.961Z",
-    "updatedAt": "2026-06-22T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 12
   },
   {
     "id": "609",
@@ -785,7 +814,8 @@
     "image": "https://x-m.dk/bike_images/609/609-2019-fxbb-street-bob-m8-107-255761.JPG",
     "status": "available",
     "createdAt": "2026-06-23T13:54:10.961Z",
-    "updatedAt": "2026-06-23T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 11
   },
   {
     "id": "607",
@@ -811,7 +841,8 @@
     "image": "https://x-m.dk/bike_images/607/607-2020-fxlrs-low-rider-s-114-m8-570756.JPG",
     "status": "available",
     "createdAt": "2026-06-24T13:54:10.961Z",
-    "updatedAt": "2026-06-24T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 10
   },
   {
     "id": "605",
@@ -837,7 +868,8 @@
     "image": "https://x-m.dk/bike_images/605/605-2012-xl-iron-custom-339256.JPG",
     "status": "available",
     "createdAt": "2026-06-25T13:54:10.961Z",
-    "updatedAt": "2026-06-25T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 9
   },
   {
     "id": "601",
@@ -863,7 +895,8 @@
     "image": "https://x-m.dk/bike_images/601/601-2021-fxbbs-street-bob-114-m8-jh-101922.JPG",
     "status": "available",
     "createdAt": "2026-06-26T13:54:10.961Z",
-    "updatedAt": "2026-06-26T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 8
   },
   {
     "id": "597",
@@ -890,7 +923,8 @@
     "note": "Uden afgift",
     "status": "available",
     "createdAt": "2026-06-27T13:54:10.961Z",
-    "updatedAt": "2026-06-27T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 7
   },
   {
     "id": "582",
@@ -920,7 +954,8 @@
     "image": "https://x-m.dk/bike_images/582/582-1994-fxstc-softail-custom-jh-672020.JPG",
     "status": "available",
     "createdAt": "2026-06-28T13:54:10.961Z",
-    "updatedAt": "2026-06-28T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 6
   },
   {
     "id": "579",
@@ -946,7 +981,8 @@
     "image": "https://x-m.dk/bike_images/579/579-2011-xl-iron-club-style-jh-704847.JPG",
     "status": "available",
     "createdAt": "2026-06-29T13:54:10.961Z",
-    "updatedAt": "2026-06-29T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 5
   },
   {
     "id": "571",
@@ -972,7 +1008,8 @@
     "image": "https://x-m.dk/bike_images/571/571-2020-fxlrs-low-rider-s-club-style-468948.JPG",
     "status": "available",
     "createdAt": "2026-06-30T13:54:10.961Z",
-    "updatedAt": "2026-06-30T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 4
   },
   {
     "id": "565",
@@ -1002,7 +1039,8 @@
     "image": "https://x-m.dk/bike_images/565/565-2010-saxon-warlord-chopper-970814.JPG",
     "status": "available",
     "createdAt": "2026-07-01T13:54:10.961Z",
-    "updatedAt": "2026-07-01T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 3
   },
   {
     "id": "541",
@@ -1028,7 +1066,8 @@
     "image": "https://x-m.dk/bike_images/541/541-2002-vrsca-v-rod-custom-709968.JPG",
     "status": "available",
     "createdAt": "2026-07-02T13:54:10.961Z",
-    "updatedAt": "2026-07-02T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 2
   },
   {
     "id": "483",
@@ -1055,7 +1094,8 @@
     "note": "Uden afgift",
     "status": "available",
     "createdAt": "2026-07-03T13:54:10.961Z",
-    "updatedAt": "2026-07-03T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:44:55.317Z",
+    "sortOrder": 1
   },
   {
     "id": "413",
@@ -1085,6 +1125,7 @@
     "image": "https://x-m.dk/bike_images/413/413-2020-indian-challenger-limited-363328.JPG",
     "status": "available",
     "createdAt": "2026-07-04T13:54:10.961Z",
-    "updatedAt": "2026-07-04T13:54:10.961Z"
+    "updatedAt": "2026-07-27T08:45:13.764Z",
+    "sortOrder": 41
   }
 ]
