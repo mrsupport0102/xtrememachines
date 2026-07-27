@@ -374,12 +374,14 @@ a {
 }
 
 .carousel-track .product-card__image {
-  aspect-ratio: 3/2;
+  aspect-ratio: 4 / 3;
+  background: #b8b8b8;
 }
 
 .carousel-track .product-card__image img {
   object-fit: contain;
   object-position: center center;
+  display: block;
 }
 
 .carousel-track .product-card:hover .product-card__image img {
