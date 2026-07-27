@@ -76,6 +76,17 @@ function createApp({ serveStatic = true } = {}) {
       return next;
     });
 
+    if (migrated.some(p => typeof p.sortOrder !== 'number')) {
+      const ranked = [...migrated].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      ranked.forEach((product, index) => {
+        const target = migrated.find(p => p.id === product.id);
+        if (target && typeof target.sortOrder !== 'number') {
+          target.sortOrder = index;
+          changed = true;
+        }
+      });
+    }
+
     if (changed) {
       try {
         await storage.writeProducts(migrated);
@@ -84,6 +95,30 @@ function createApp({ serveStatic = true } = {}) {
       }
     }
     return migrated;
+  }
+
+  function sortByDisplayOrder(products) {
+    return [...products].sort((a, b) => {
+      const ao = typeof a.sortOrder === 'number' ? a.sortOrder : Number.MAX_SAFE_INTEGER;
+      const bo = typeof b.sortOrder === 'number' ? b.sortOrder : Number.MAX_SAFE_INTEGER;
+      if (ao !== bo) return ao - bo;
+      return new Date(b.createdAt) - new Date(a.createdAt);
+    });
+  }
+
+  function isListableProduct(product) {
+    return product.status === 'available' || product.status === 'draft';
+  }
+
+  function isRemovedProduct(product) {
+    return product.status === 'archived' || product.status === 'sold';
+  }
+
+  function nextSortOrder(products) {
+    const orders = products
+      .filter(isListableProduct)
+      .map(p => (typeof p.sortOrder === 'number' ? p.sortOrder : -1));
+    return orders.length ? Math.max(...orders) + 1 : 0;
   }
 
   function nextProductId(products) {
@@ -130,9 +165,7 @@ function createApp({ serveStatic = true } = {}) {
   }
 
   function getPublicProducts(products) {
-    return products
-      .filter(p => p.status === 'available')
-      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    return sortByDisplayOrder(products.filter(p => p.status === 'available'));
   }
 
   const upload = multer({
@@ -159,7 +192,9 @@ function createApp({ serveStatic = true } = {}) {
     try {
       const products = await readAndMigrateProducts();
       const product = products.find(p => p.id === req.params.id);
-      if (!product || product.status === 'draft') return res.status(404).json({ error: 'Ikke fundet' });
+      if (!product || product.status === 'draft' || isRemovedProduct(product)) {
+        return res.status(404).json({ error: 'Ikke fundet' });
+      }
       respondProduct(res, req, product);
     } catch {
       res.status(500).json({ error: 'Kunne ikke hente motorcykel' });
@@ -227,8 +262,11 @@ function createApp({ serveStatic = true } = {}) {
   app.get('/api/admin/products', requireAuth, async (req, res) => {
     try {
       const products = await readAndMigrateProducts();
-      products.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-      respondProducts(res, req, products);
+      const active = sortByDisplayOrder(products.filter(isListableProduct));
+      const removed = products
+        .filter(isRemovedProduct)
+        .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+      respondProducts(res, req, [...active, ...removed]);
     } catch {
       res.status(500).json({ error: 'Kunne ikke hente motorcykler' });
     }
@@ -273,6 +311,7 @@ function createApp({ serveStatic = true } = {}) {
         images: [],
         image: '',
         status: 'draft',
+        sortOrder: nextSortOrder(products),
         createdAt: now,
         updatedAt: now,
       };
@@ -293,6 +332,7 @@ function createApp({ serveStatic = true } = {}) {
         id: nextProductId(products),
         ...data,
         status: 'available',
+        sortOrder: nextSortOrder(products),
         createdAt: now,
         updatedAt: now,
       };
@@ -313,17 +353,22 @@ function createApp({ serveStatic = true } = {}) {
       const data = sanitizeProductInput(req.body, req);
       const existing = products[index];
       const imageData = pruneImageData(existing.imageData, data.images);
+      const nextStatus = isRemovedProduct(existing) ? existing.status : 'available';
+      const sortOrder = typeof existing.sortOrder === 'number'
+        ? existing.sortOrder
+        : nextSortOrder(products);
       products[index] = {
         ...existing,
         ...data,
         imageData,
         id: existing.id,
-        status: existing.status === 'sold' ? 'sold' : 'available',
-        badge: existing.status === 'sold' ? 'Solgt' : undefined,
+        status: nextStatus,
+        sortOrder,
+        badge: undefined,
         createdAt: existing.createdAt,
         updatedAt: new Date().toISOString(),
       };
-      if (products[index].status !== 'sold') delete products[index].badge;
+      delete products[index].badge;
 
       await saveProductRecord(products, products[index]);
       respondProduct(res, req, products[index]);
@@ -332,22 +377,51 @@ function createApp({ serveStatic = true } = {}) {
     }
   });
 
-  app.patch('/api/admin/products/:id/sold', requireAuth, async (req, res) => {
+  app.patch('/api/admin/products/order', requireAuth, async (req, res) => {
+    try {
+      const order = Array.isArray(req.body?.order) ? req.body.order.map(String) : [];
+      if (!order.length) {
+        return res.status(400).json({ error: 'Rækkefølge mangler' });
+      }
+
+      const products = await readAndMigrateProducts();
+      const activeIds = new Set(products.filter(isListableProduct).map(p => p.id));
+      const validOrder = order.filter(id => activeIds.has(id));
+
+      if (!validOrder.length) {
+        return res.status(400).json({ error: 'Ingen gyldige motorcykler i rækkefølgen' });
+      }
+
+      validOrder.forEach((id, index) => {
+        const product = products.find(p => p.id === id);
+        if (product) {
+          product.sortOrder = index;
+          product.updatedAt = new Date().toISOString();
+        }
+      });
+
+      await storage.writeProducts(products);
+      respondProducts(res, req, sortByDisplayOrder(products.filter(isListableProduct)));
+    } catch {
+      res.status(500).json({ error: 'Kunne ikke gemme rækkefølge' });
+    }
+  });
+
+  app.patch('/api/admin/products/:id/restore', requireAuth, async (req, res) => {
     try {
       const products = await readAndMigrateProducts();
       const index = products.findIndex(p => p.id === req.params.id);
       if (index === -1) return res.status(404).json({ error: 'Ikke fundet' });
 
-      const sold = req.body?.sold !== false;
-      products[index].status = sold ? 'sold' : 'available';
-      products[index].badge = sold ? 'Solgt' : undefined;
-      if (!sold) delete products[index].badge;
+      products[index].status = 'available';
+      products[index].sortOrder = nextSortOrder(products);
+      delete products[index].badge;
       products[index].updatedAt = new Date().toISOString();
 
       await saveProductRecord(products, products[index]);
       respondProduct(res, req, products[index]);
     } catch {
-      res.status(500).json({ error: 'Kunne ikke opdatere status' });
+      res.status(500).json({ error: 'Kunne ikke gendanne motorcykel' });
     }
   });
 
@@ -357,13 +431,14 @@ function createApp({ serveStatic = true } = {}) {
       const index = products.findIndex(p => p.id === req.params.id);
       if (index === -1) return res.status(404).json({ error: 'Ikke fundet' });
 
-      const [removed] = products.splice(index, 1);
-      await storage.writeProducts(products);
-      await storage.deleteProductImages(removed.id);
+      products[index].status = 'archived';
+      delete products[index].badge;
+      products[index].updatedAt = new Date().toISOString();
 
-      res.json({ ok: true });
+      await saveProductRecord(products, products[index]);
+      res.json({ ok: true, archived: true });
     } catch {
-      res.status(500).json({ error: 'Kunne ikke slette motorcykel' });
+      res.status(500).json({ error: 'Kunne ikke fjerne motorcykel' });
     }
   });
 
@@ -521,7 +596,7 @@ function createApp({ serveStatic = true } = {}) {
   async function serveIndex(_req, res) {
     try {
       let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-      const products = getPublicProducts(await readAndMigrateProducts()).slice(0, 5);
+      const products = getPublicProducts(await readAndMigrateProducts()).slice(0, 4);
       const bootstrap = `<script>window.__CAROUSEL_PRODUCTS__=${JSON.stringify(products)};</script>`;
       html = html.replace('<!-- carousel-bootstrap -->', bootstrap);
       res.type('html').send(html);

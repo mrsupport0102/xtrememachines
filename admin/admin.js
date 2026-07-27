@@ -23,6 +23,7 @@ const state = {
   uploadProgress: '',
   dragImageIdx: null,
   dragSpecIdx: null,
+  dragBikeIdx: null,
   message: { type: '', text: '' },
 };
 
@@ -409,11 +410,11 @@ function moveImage(from, to) {
   render();
 }
 
-async function deleteBike(id) {
-  if (!confirm('Slet denne motorcykel permanent?')) return;
+async function archiveBike(id) {
+  if (!confirm('Fjern denne motorcykel fra shoppen?\n\nDen gemmes og kan gendannes senere.')) return;
   try {
     await api(`/api/admin/products/${id}`, { method: 'DELETE' });
-    toast('Motorcykel slettet');
+    toast('Motorcykel fjernet fra shoppen');
     await loadBikes();
     render();
   } catch (err) {
@@ -421,18 +422,42 @@ async function deleteBike(id) {
   }
 }
 
-async function toggleSold(id, sold) {
+async function restoreBike(id) {
   try {
-    await api(`/api/admin/products/${id}/sold`, {
-      method: 'PATCH',
-      body: JSON.stringify({ sold }),
-    });
-    toast(sold ? 'Markeret som solgt' : 'Tilgængelig igen');
+    await api(`/api/admin/products/${id}/restore`, { method: 'PATCH' });
+    toast('Motorcykel gendannet');
     await loadBikes();
     render();
   } catch (err) {
     toast(err.message, true);
   }
+}
+
+function getActiveBikes(bikes = state.bikes) {
+  return bikes.filter(b => b.status === 'available' || b.status === 'draft');
+}
+
+function getRemovedBikes(bikes = state.bikes) {
+  return bikes.filter(b => b.status === 'archived' || b.status === 'sold');
+}
+
+function moveBikeInList(from, to, bikes) {
+  if (from === to || from < 0 || to < 0 || from >= bikes.length || to >= bikes.length) return bikes;
+  const next = [...bikes];
+  const [item] = next.splice(from, 1);
+  next.splice(to, 0, item);
+  return next;
+}
+
+async function saveBikeOrder(activeBikes) {
+  const order = activeBikes.map(b => b.id);
+  const updated = await api('/api/admin/products/order', {
+    method: 'PATCH',
+    body: JSON.stringify({ order }),
+  });
+
+  const removed = getRemovedBikes();
+  state.bikes = [...updated, ...removed];
 }
 
 // ---- UI helpers ----
@@ -499,38 +524,67 @@ function renderList() {
       )
     : state.bikes;
 
-  const rows = filtered.map(b => `
-    <article class="bike-row">
-      <img class="bike-row__thumb" src="${esc(imageSrc(b.image))}" alt="" loading="lazy">
-      <div class="bike-row__info">
-        <p class="bike-row__title">${esc(b.title)}</p>
-        <p class="bike-row__meta">${formatPrice(b.price)} · ${b.images?.length || 0} billeder</p>
-      </div>
-      <span class="badge badge--${b.status === 'sold' ? 'sold' : b.status === 'draft' ? 'draft' : 'available'}">
-        ${b.status === 'sold' ? 'Solgt' : b.status === 'draft' ? 'Kladde' : 'Til salg'}
-      </span>
-      <div class="bike-row__actions">
-        <button type="button" class="btn btn--ghost btn--small" data-edit="${esc(b.id)}">Rediger</button>
-        ${b.status === 'sold'
-          ? `<button type="button" class="btn btn--ghost btn--small" data-unsold="${esc(b.id)}">Gør tilgængelig</button>`
-          : `<button type="button" class="btn btn--ghost btn--small" data-sold="${esc(b.id)}">Markér solgt</button>`
-        }
-        <button type="button" class="btn btn--danger btn--small" data-delete="${esc(b.id)}">Slet</button>
-      </div>
-    </article>
-  `).join('');
+  const active = getActiveBikes(filtered);
+  const removed = getRemovedBikes(filtered);
+  const canReorder = !q;
+
+  const activeRows = active.map((b, i) => renderBikeRow(b, {
+    draggable: canReorder,
+    idx: i,
+  })).join('');
+
+  const removedRows = removed.map(b => renderBikeRow(b, { removed: true })).join('');
 
   return renderShell(`
     <div class="list-header">
       <div>
         <h1>Motorcykler</h1>
-        <p class="list-header__sub">${state.bikes.length} i alt</p>
+        <p class="list-header__sub">${getActiveBikes().length} i shoppen${getRemovedBikes().length ? ` · ${getRemovedBikes().length} gemt` : ''}</p>
       </div>
       <button type="button" class="btn btn--primary" data-action="new">+ Ny motorcykel</button>
     </div>
     <input type="search" class="list-search" id="searchInput" placeholder="Søg efter model eller specifikation…" value="${esc(q)}">
-    ${filtered.length ? `<div class="bike-list">${rows}</div>` : '<p style="color:var(--silver-muted)">Ingen motorcykler fundet.</p>'}
+    ${canReorder && active.length ? '<p class="list-hint">Træk i ⠿ for at ændre rækkefølgen på shoppen</p>' : ''}
+    ${active.length ? `<div class="bike-list" id="activeBikeList">${activeRows}</div>` : '<p style="color:var(--silver-muted)">Ingen motorcykler i shoppen.</p>'}
+    ${removed.length ? `
+      <div class="list-section">
+        <h2 class="list-section__title">Fjernet fra shoppen</h2>
+        <p class="list-section__sub">Gemte motorcykler kan gendannes, hvis de kommer til salg igen.</p>
+        <div class="bike-list bike-list--removed">${removedRows}</div>
+      </div>` : ''}
+    ${!active.length && !removed.length ? '<p style="color:var(--silver-muted)">Ingen motorcykler fundet.</p>' : ''}
   `);
+}
+
+function renderBikeRow(b, { draggable = false, idx = 0, removed = false } = {}) {
+  const badgeClass = b.status === 'draft' ? 'draft' : removed ? 'archived' : 'available';
+  const badgeLabel = b.status === 'draft'
+    ? 'Kladde'
+    : b.status === 'sold'
+      ? 'Solgt'
+      : removed
+        ? 'Gemt'
+        : 'Til salg';
+
+  return `
+    <article class="bike-row${draggable ? ' bike-row--draggable' : ''}${removed ? ' bike-row--removed' : ''}"
+             ${draggable ? `draggable="true" data-bike-idx="${idx}"` : ''}>
+      ${draggable ? '<span class="bike-row__drag" title="Træk for at ændre rækkefølge">⠿</span>' : ''}
+      <img class="bike-row__thumb" src="${esc(imageSrc(b.image))}" alt="" loading="lazy">
+      <div class="bike-row__info">
+        <p class="bike-row__title">${esc(b.title)}</p>
+        <p class="bike-row__meta">${formatPrice(b.price)} · ${b.images?.length || 0} billeder</p>
+      </div>
+      <span class="badge badge--${badgeClass}">${badgeLabel}</span>
+      <div class="bike-row__actions">
+        <button type="button" class="btn btn--ghost btn--small" data-edit="${esc(b.id)}">Rediger</button>
+        ${removed
+          ? `<button type="button" class="btn btn--ghost btn--small" data-restore="${esc(b.id)}">Gendan</button>`
+          : `<button type="button" class="btn btn--danger btn--small" data-archive="${esc(b.id)}">Fjern fra shop</button>`
+        }
+      </div>
+    </article>
+  `;
 }
 
 function renderEditor() {
@@ -685,15 +739,14 @@ function bindListEvents() {
   document.querySelectorAll('[data-edit]').forEach(btn => {
     btn.addEventListener('click', () => openEditor(btn.dataset.edit));
   });
-  document.querySelectorAll('[data-delete]').forEach(btn => {
-    btn.addEventListener('click', () => deleteBike(btn.dataset.delete));
+  document.querySelectorAll('[data-archive]').forEach(btn => {
+    btn.addEventListener('click', () => archiveBike(btn.dataset.archive));
   });
-  document.querySelectorAll('[data-sold]').forEach(btn => {
-    btn.addEventListener('click', () => toggleSold(btn.dataset.sold, true));
+  document.querySelectorAll('[data-restore]').forEach(btn => {
+    btn.addEventListener('click', () => restoreBike(btn.dataset.restore));
   });
-  document.querySelectorAll('[data-unsold]').forEach(btn => {
-    btn.addEventListener('click', () => toggleSold(btn.dataset.unsold, false));
-  });
+
+  bindBikeDrag();
 }
 
 function bindEditorEvents() {
@@ -764,6 +817,50 @@ function renderEditorFields() {
       <p class="spec-preview__label">Forhåndsvisning (som på hjemmesiden)</p>
       <ul class="spec-preview__list">${listHtml}</ul>
     </div>`);
+}
+
+function bindBikeDrag() {
+  const list = document.getElementById('activeBikeList');
+  if (!list) return;
+
+  list.querySelectorAll('.bike-row--draggable').forEach(row => {
+    row.addEventListener('dragstart', e => {
+      state.dragBikeIdx = +row.dataset.bikeIdx;
+      row.classList.add('bike-row--dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    row.addEventListener('dragend', () => {
+      state.dragBikeIdx = null;
+      list.querySelectorAll('.bike-row').forEach(r => {
+        r.classList.remove('bike-row--dragging', 'bike-row--over');
+      });
+    });
+    row.addEventListener('dragover', e => {
+      e.preventDefault();
+      row.classList.add('bike-row--over');
+    });
+    row.addEventListener('dragleave', () => row.classList.remove('bike-row--over'));
+    row.addEventListener('drop', async e => {
+      e.preventDefault();
+      row.classList.remove('bike-row--over');
+      const to = +row.dataset.bikeIdx;
+      if (state.dragBikeIdx === null || state.dragBikeIdx === to) return;
+
+      const active = getActiveBikes();
+      const reordered = moveBikeInList(state.dragBikeIdx, to, active);
+      state.bikes = [...reordered, ...getRemovedBikes()];
+      render();
+
+      try {
+        await saveBikeOrder(reordered);
+        toast('Rækkefølge gemt');
+      } catch (err) {
+        toast(err.message, true);
+        await loadBikes();
+        render();
+      }
+    });
+  });
 }
 
 function bindThumbDrag() {

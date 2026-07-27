@@ -165,7 +165,27 @@ body {
 
 .list-search:focus { outline: none; border-color: var(--red); }
 
+.list-hint {
+  font-size: 0.8rem;
+  color: var(--silver-muted);
+  margin: -8px 0 16px;
+}
+
+.list-section { margin-top: 36px; }
+.list-section__title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.list-section__sub {
+  font-size: 0.85rem;
+  color: var(--silver-muted);
+  margin-bottom: 16px;
+}
+
 .bike-list { display: flex; flex-direction: column; gap: 10px; }
+.bike-list--removed { opacity: 0.92; }
 
 .bike-row {
   display: flex;
@@ -175,6 +195,20 @@ body {
   background: var(--black-card);
   border: 1px solid rgba(255,255,255,0.06);
   border-radius: var(--radius-lg);
+}
+
+.bike-row--draggable { cursor: grab; }
+.bike-row--dragging { opacity: 0.45; cursor: grabbing; }
+.bike-row--over { border-color: rgba(227,30,36,0.45); }
+.bike-row--removed { background: rgba(255,255,255,0.02); }
+
+.bike-row__drag {
+  color: var(--silver-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: grab;
+  flex-shrink: 0;
+  user-select: none;
 }
 
 .bike-row__thumb {
@@ -203,6 +237,7 @@ body {
 .badge--available { background: rgba(34,197,94,0.15); color: #86efac; }
 .badge--sold { background: rgba(255,255,255,0.08); color: var(--silver-muted); }
 .badge--draft { background: rgba(234,179,8,0.15); color: #fde047; }
+.badge--archived { background: rgba(148,163,184,0.15); color: #cbd5e1; }
 
 .bike-row__actions { display: flex; gap: 8px; flex-shrink: 0; }
 
