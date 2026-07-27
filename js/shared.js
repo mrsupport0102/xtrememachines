@@ -58,13 +58,7 @@ function clearProductsCache() {
 
 async function loadNewestProducts(limit = 5) {
   const products = await loadProducts();
-  return [...products]
-    .sort((a, b) => {
-      const da = a.createdAt || a.id;
-      const db = b.createdAt || b.id;
-      return da > db ? -1 : da < db ? 1 : 0;
-    })
-    .slice(0, limit);
+  return products.slice(0, limit);
 }
 
 function formatPrice(value) {

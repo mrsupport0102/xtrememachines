@@ -95,8 +95,32 @@ async function run() {
   console.log('✓ Image accessible and valid JPEG');
 
   r = await req('DELETE', `/api/admin/products/${id}`);
-  assert(r.status === 200, 'delete failed');
-  console.log('✓ Delete product');
+  assert(r.status === 200 && r.data.archived, 'archive failed');
+  console.log('✓ Archive product (soft delete)');
+
+  r = await req('GET', `/api/products/${id}`);
+  assert(r.status === 404, 'archived product should be hidden from public API');
+  console.log('✓ Public API hides archived product');
+
+  r = await req('GET', '/api/admin/products');
+  assert(r.status === 200 && r.data.some(p => p.id === id && p.status === 'archived'), 'archived product still in admin');
+  console.log('✓ Admin still has archived product');
+
+  r = await req('PATCH', `/api/admin/products/${id}/restore`);
+  assert(r.status === 200 && r.data.status === 'available', 'restore failed');
+  console.log('✓ Restore product');
+
+  r = await req('GET', `/api/products/${id}`);
+  assert(r.status === 200 && r.data.title === 'E2E Test Bike', 'public API shows restored product');
+  console.log('✓ Public API shows restored product');
+
+  r = await req('PATCH', '/api/admin/products/order', { order: [id] });
+  assert(r.status === 200 && Array.isArray(r.data), 'order update failed');
+  console.log('✓ Update display order');
+
+  r = await req('DELETE', `/api/admin/products/${id}`);
+  assert(r.status === 200, 'final archive failed');
+  console.log('✓ Archive product again');
 
   r = await req('POST', '/api/admin/logout');
   assert(r.status === 200, 'logout failed');
