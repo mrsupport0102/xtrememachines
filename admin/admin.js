@@ -916,14 +916,56 @@ async function init() {
   try {
     const me = await api('/api/admin/me');
     if (!me.loggedIn) {
-      window.location.href = '/admin/';
+      renderLogin();
       return;
     }
     await loadBikes();
     render();
   } catch {
-    window.location.href = '/admin/';
+    renderLogin();
   }
+}
+
+function renderLogin() {
+  document.body.innerHTML = `
+    <div class="login-page">
+      <div class="login-card">
+        <div class="login-card__brand">
+          <p class="login-card__eyebrow">Xtreme Machines</p>
+          <h1>Adminpanel</h1>
+          <p class="login-card__sub">Log ind for at administrere motorcykler</p>
+        </div>
+        <form id="loginForm" class="login-form">
+          <label for="password">Adgangskode</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+          <p id="loginError" class="form-error" hidden></p>
+          <button type="submit" class="admin-btn admin-btn--primary admin-btn--full">Log ind</button>
+        </form>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    const err = document.getElementById('loginError');
+    err.hidden = true;
+    btn.disabled = true;
+    btn.textContent = 'Logger ind…';
+
+    try {
+      await api('/api/admin/login', {
+        method: 'POST',
+        body: JSON.stringify({ password: document.getElementById('password').value }),
+      });
+      window.location.reload();
+    } catch (error) {
+      err.textContent = error.message;
+      err.hidden = false;
+      btn.disabled = false;
+      btn.textContent = 'Log ind';
+    }
+  });
 }
 
 init();

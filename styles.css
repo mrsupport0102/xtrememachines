@@ -193,7 +193,7 @@ a {
 /* ---- Hero ---- */
 .hero {
   position: relative;
-  min-height: 58vh;
+  min-height: clamp(520px, 78vh, 920px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -201,13 +201,18 @@ a {
   background: var(--black);
 }
 
-.hero::before {
-  content: '';
+.hero__media {
   position: absolute;
   inset: 0;
-  background: url('assets/images/hero.jpg') center 55% / cover no-repeat;
-  filter: contrast(1.08) brightness(0.48) saturate(0.85);
   z-index: 0;
+}
+
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: scale(1.02);
 }
 
 .hero__overlay {
@@ -215,8 +220,9 @@ a {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(135deg, rgba(10,10,10,0.82) 0%, rgba(10,10,10,0.45) 45%, rgba(10,10,10,0.85) 100%),
-    radial-gradient(ellipse at 30% 50%, rgba(227,30,36,0.06) 0%, transparent 60%);
+    linear-gradient(180deg, rgba(8, 8, 8, 0.55) 0%, rgba(8, 8, 8, 0.18) 38%, rgba(8, 8, 8, 0.72) 100%),
+    linear-gradient(90deg, rgba(8, 8, 8, 0.72) 0%, rgba(8, 8, 8, 0.18) 42%, rgba(8, 8, 8, 0.62) 100%),
+    radial-gradient(ellipse at 50% 58%, rgba(227, 30, 36, 0.08) 0%, transparent 58%);
 }
 
 .hero__content {
@@ -941,6 +947,106 @@ a {
 
 .footer__admin-link:hover {
   color: rgba(255, 255, 255, 0.5);
+}
+
+/* Admin login modal */
+.admin-login-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.75);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.admin-login-modal--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.admin-login-modal__dialog {
+  width: 100%;
+  max-width: 400px;
+  background: var(--black-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  position: relative;
+}
+
+.admin-login-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--silver-light);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.admin-login-modal__close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+
+.admin-login-modal__eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.admin-login-modal__title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.admin-login-modal__sub {
+  color: var(--silver-muted);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.admin-login-modal label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  color: var(--silver-light);
+}
+
+.admin-login-modal input {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--black);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  color: var(--white);
+  font: inherit;
+  margin-bottom: 16px;
+}
+
+.admin-login-modal input:focus {
+  outline: none;
+  border-color: var(--red);
+}
+
+.admin-login-modal .form-error {
+  color: var(--red);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
 }
 
 /* ---- Scroll to top ---- */
@@ -1924,96 +2030,194 @@ a.sell-contact__detail:hover {
   margin-bottom: 12px;
 }
 
-.santander-brand {
+.finance-partner-strip {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  background: var(--white);
-  padding: 10px 20px 10px 10px;
-  border-radius: var(--radius);
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  max-width: 100%;
 }
 
-.santander-brand--large {
-  padding: 14px 24px 14px 14px;
-  margin-bottom: 24px;
+.finance-partner-strip--cta {
+  margin-bottom: 28px;
 }
 
-.santander-brand__logo {
-  width: 40px;
-  height: 40px;
+.finance-partner-strip__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.finance-partner-strip__icon {
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
 }
 
-.santander-brand--large .santander-brand__logo {
-  width: 52px;
-  height: 52px;
-}
-
-.santander-brand__text {
+.finance-partner-strip__copy {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
+  gap: 1px;
+  line-height: 1.05;
 }
 
-.santander-brand__name {
-  font-size: 1.25rem;
+.finance-partner-strip__name {
+  font-size: 0.88rem;
   font-weight: 700;
-  color: #EC0000;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.92);
 }
 
-.santander-brand--large .santander-brand__name {
-  font-size: 1.5rem;
-}
-
-.santander-brand__sub {
-  font-size: 0.7rem;
+.finance-partner-strip__sub {
+  font-size: 0.58rem;
   font-weight: 600;
-  color: #444;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
 }
 
-.finance-partners {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.finance-partner-strip__divider {
+  width: 1px;
+  height: 22px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.18);
 }
 
-.finance-partners--stack {
-  flex-direction: column;
-  align-items: flex-start;
-  margin-bottom: 24px;
-}
-
-.nordea-brand {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--white);
-  padding: 10px 20px 10px 10px;
-  border-radius: var(--radius);
-  min-height: 60px;
-  box-sizing: border-box;
-}
-
-.nordea-brand--large {
-  padding: 14px 24px 14px 14px;
-  min-height: 80px;
-}
-
-.nordea-brand__logo {
-  height: 40px;
-  width: auto;
+.finance-partner-strip__nordea {
   display: block;
-}
-
-.nordea-brand--large .nordea-brand__logo {
-  height: 52px;
+  height: 18px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
 }
 
 .finance-options__grid--two {
   grid-template-columns: repeat(2, 1fr);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Full-width financing split */
+.finance-split {
+  padding: 100px 0 0;
+  background: var(--black);
+}
+
+.finance-split__header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 56px;
+}
+
+.finance-split__lead {
+  color: var(--silver-muted);
+  font-size: 0.95rem;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+.finance-split__panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.finance-split__panel {
+  background: var(--black-light);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.finance-split__panel + .finance-split__panel {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.finance-split__panel--featured {
+  background: linear-gradient(180deg, rgba(236, 0, 0, 0.08) 0%, var(--black-light) 220px);
+}
+
+.finance-split__panel-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px clamp(24px, 5vw, 64px) 56px;
+  min-height: 100%;
+}
+
+.finance-split__panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.finance-split__icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(236, 0, 0, 0.1);
+  border-radius: 50%;
+  color: #EC0000;
+  flex-shrink: 0;
+}
+
+.finance-split__badge {
+  background: #EC0000;
+  color: var(--white);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.finance-split__panel h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: 0.03em;
+  margin-bottom: 16px;
+}
+
+.finance-split__panel-inner > p {
+  font-size: 0.9rem;
+  color: var(--silver-muted);
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+.finance-split__specs {
+  list-style: none;
+  margin-bottom: 24px;
+}
+
+.finance-split__specs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.875rem;
+}
+
+.finance-split__specs li span {
+  color: var(--silver-muted);
+}
+
+.finance-split__specs li strong {
+  color: var(--white);
+  text-align: right;
+}
+
+.finance-split__note {
+  font-size: 0.82rem;
+  color: var(--silver-muted);
+  font-style: italic;
+  line-height: 1.7;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 0;
 }
 
 .finance-hero__title {
@@ -2046,9 +2250,23 @@ a.sell-contact__detail:hover {
 }
 
 .finance-intro__inner {
-  max-width: 800px;
+  max-width: 960px;
   margin: 0 auto;
   text-align: center;
+}
+
+.finance-quotes {
+  display: grid;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+@media (min-width: 768px) {
+  .finance-quotes {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    text-align: left;
+  }
 }
 
 .finance-quote {
@@ -2286,6 +2504,8 @@ a.sell-contact__detail:hover {
 .finance-example__row {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
   padding: 12px 0;
   border-bottom: 1px solid rgba(255,255,255,0.06);
   font-size: 0.9rem;
@@ -2293,10 +2513,14 @@ a.sell-contact__detail:hover {
 
 .finance-example__row span {
   color: var(--silver-muted);
+  flex: 1;
+  min-width: 0;
 }
 
 .finance-example__row strong {
   color: var(--white);
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .finance-example__row--highlight {
@@ -2307,7 +2531,7 @@ a.sell-contact__detail:hover {
 
 .finance-example__row--highlight strong {
   color: #EC0000;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
 }
 
 .finance-tip__note {
@@ -2361,7 +2585,167 @@ a.sell-contact__detail:hover {
   flex-shrink: 0;
 }
 
-/* XM offerings */
+/* Finance offerings */
+.finance-offers {
+  padding: 100px 0;
+  background: var(--black-light);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.finance-offers__intro {
+  text-align: center;
+  max-width: 720px;
+  margin-bottom: 48px;
+}
+
+.finance-offers__intro .section-title {
+  margin-bottom: 0;
+}
+
+.finance-offers__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.finance-offers__card {
+  position: relative;
+  padding: 32px clamp(20px, 2.5vw, 28px) 36px;
+  background: var(--black);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.finance-offers__card:last-child {
+  border-right: none;
+}
+
+.finance-offers__card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.finance-offers__card:hover {
+  background: #111;
+}
+
+.finance-offers__card:hover::before {
+  opacity: 1;
+}
+
+.finance-offers__card--partner {
+  background: linear-gradient(180deg, rgba(236, 0, 0, 0.06) 0%, var(--black) 120px);
+}
+
+.finance-offers__index {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.04);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.finance-offers__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  min-height: 40px;
+}
+
+.finance-offers__brand--nordea {
+  padding: 0;
+  background: none;
+  width: auto;
+}
+
+.finance-offers__brand-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.finance-offers__brand-nordea {
+  display: block;
+  height: 18px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.82;
+}
+
+.finance-offers__brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.finance-offers__brand-text span {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.finance-offers__brand-text small {
+  font-size: 0.72rem;
+  color: var(--silver-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.finance-offers__icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: rgba(236, 0, 0, 0.12);
+  color: var(--red);
+}
+
+.finance-offers__card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  min-height: 2.4em;
+}
+
+.finance-offers__card p {
+  font-size: 0.82rem;
+  color: var(--silver-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.finance-offers__text {
+  max-width: 640px;
+  margin: 40px auto 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--silver-muted);
+  line-height: 1.7;
+}
+
+/* XM offerings (legacy) */
 .finance-xm {
   padding: 80px 0;
   background: var(--black);
@@ -2378,6 +2762,9 @@ a.sell-contact__detail:hover {
   justify-content: center;
   gap: 12px;
   margin-bottom: 32px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .finance-xm__tag {
@@ -2464,11 +2851,44 @@ a.sell-contact__detail:hover {
 
 @media (max-width: 1024px) {
   .finance-options__grid,
+  .finance-options__grid--two,
   .finance-process__grid {
     grid-template-columns: 1fr;
     max-width: 480px;
     margin-left: auto;
     margin-right: auto;
+  }
+
+  .finance-split__panels {
+    grid-template-columns: 1fr;
+  }
+
+  .finance-split__panel + .finance-split__panel {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .finance-split__panel-inner {
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+
+  .finance-offers__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .finance-offers__card {
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .finance-offers__card:nth-child(3n) {
+    border-right: none;
+  }
+
+  .finance-offers__card:nth-child(5) {
+    grid-column: auto;
+    border-top: none;
   }
 
   .finance-tip__grid,
@@ -2486,5 +2906,32 @@ a.sell-contact__detail:hover {
   .finance-hero__actions .btn {
     width: 100%;
     justify-content: center;
+  }
+
+  .finance-partner-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .finance-partner-strip__divider {
+    width: 32px;
+    height: 1px;
+  }
+
+  .finance-offers__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .finance-offers__card {
+    border-right: none;
+  }
+
+  .finance-offers__card:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .finance-offers__card h3 {
+    min-height: 0;
   }
 }

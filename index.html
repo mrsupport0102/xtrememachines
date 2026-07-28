@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/jpeg" href="assets/images/hero-1920.jpg" imagesrcset="assets/images/hero-1280.jpg 1280w, assets/images/hero-1920.jpg 1920w, assets/images/hero-2560.jpg 2560w" imagesizes="100vw">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -40,6 +41,11 @@
 
   <!-- Hero -->
   <section class="hero" id="hero">
+    <picture class="hero__media" aria-hidden="true">
+      <source media="(min-width: 1600px)" srcset="assets/images/hero-2560.jpg">
+      <source media="(min-width: 1024px)" srcset="assets/images/hero-1920.jpg">
+      <img src="assets/images/hero-1280.jpg" alt="" width="2560" height="1440" fetchpriority="high" decoding="async">
+    </picture>
     <div class="hero__overlay"></div>
     <div class="hero__content container">
       <p class="hero__eyebrow">Harley Davidson specialist · Glostrup</p>
@@ -113,7 +119,7 @@
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
           </div>
           <h3 class="service-card__title">Finansier eller køb</h3>
-          <p class="service-card__text">Du kan købe eller finansiere din nye motorcykel. Vi arbejder med Santander og MC lån, som er behjælpelige med hurtig finansiering med eller uden udbetaling.</p>
+          <p class="service-card__text">Du kan købe eller finansiere din nye motorcykel. Vi arbejder med Santander og Nordea Finance, som er behjælpelige med hurtig finansiering med eller uden udbetaling.</p>
         </article>
 
         <article class="service-card">
@@ -151,7 +157,7 @@
             </div>
             <div class="tabs__panel" role="tabpanel" id="forretning">
               <p>Xtreme Machines er beliggende i Glostrup og har været en fast del af det danske Harley-miljø siden 2002. Vi startede med passionen for custom og salg, og i dag er forretningen et sted, hvor kunder får hjælp til køb og salg.</p>
-              <p>Vi tilbyder salg af brugte Harley-Davidson motorcykler, indbytning, mæglersalg og finansiering i samarbejde med Santander og MC lån. På værkstedet klargøres og bygges cykler til salg, ofte med custom-detaljer, som gør hver model unik.</p>
+              <p>Vi tilbyder salg af brugte Harley-Davidson motorcykler, indbytning, mæglersalg og finansiering i samarbejde med Santander og Nordea Finance. På værkstedet klargøres og bygges cykler til salg, ofte med custom-detaljer, som gør hver model unik.</p>
               <p>Butikken har åbent tirsdag, onsdag og torsdag kl. 12-17, og efter aftale alle andre dage. Ring gerne på 4344 6484, hvis du vil høre om en bestemt model eller få et tilbud på at sælge din egen Harley.</p>
             </div>
           </div>
@@ -176,7 +182,7 @@
           </div>
           <div class="form-group">
             <label for="message">Besked</label>
-            <textarea id="message" name="message" rows="4" placeholder="Fortæl os hvad du leder efter..."></textarea>
+            <textarea id="message" name="message" rows="4"></textarea>
           </div>
           <button type="submit" class="btn btn--primary btn--full">Bliv kontaktet</button>
         </form>
@@ -189,7 +195,7 @@
         <div class="contact__details">
           <div class="contact__detail">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Glostrup, Danmark</span>
+            <span>Herstedøstervej 3-5, 2600 Glostrup</span>
           </div>
           <div class="contact__detail">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -226,17 +232,18 @@
         </ul>
       </div>
       <div class="footer__col">
-        <h4>Åbningstider</h4>
-        <ul class="footer__hours">
-          <li><span>Tir – Tor</span><span>12:00 – 17:00</span></li>
-          <li><span>Alle dage</span><span>Efter aftale</span></li>
+        <h4>Kontakt</h4>
+        <ul class="footer__links">
+          <li><a href="tel:+4543446484">4344 6484</a></li>
+          <li><a href="mailto:info@x-m.dk">info@x-m.dk</a></li>
+          <li>Herstedøstervej 3-5, 2600 Glostrup</li>
         </ul>
       </div>
     </div>
     <div class="footer__bottom">
       <div class="container">
         <p>&copy; 2026 Xtreme Machines Copenhagen. Alle rettigheder forbeholdes.</p>
-        <p class="footer__admin"><a href="/admin/" class="footer__admin-link">Admin login</a></p>
+        <p class="footer__admin"><a href="#" class="footer__admin-link">Admin login</a></p>
       </div>
     </div>
   </footer>

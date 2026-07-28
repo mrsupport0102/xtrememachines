@@ -178,3 +178,92 @@ function initContactForm() {
     }, 3000);
   });
 }
+
+function ensureAdminLoginModal() {
+  if (document.getElementById('adminLoginModal')) return;
+
+  const modal = document.createElement('div');
+  modal.id = 'adminLoginModal';
+  modal.className = 'admin-login-modal';
+  modal.hidden = true;
+  modal.innerHTML = `
+    <div class="admin-login-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+      <button type="button" class="admin-login-modal__close" aria-label="Luk">&times;</button>
+      <p class="admin-login-modal__eyebrow">Xtreme Machines</p>
+      <h2 class="admin-login-modal__title" id="adminLoginTitle">Adminpanel</h2>
+      <p class="admin-login-modal__sub">Log ind for at administrere motorcykler</p>
+      <form id="adminLoginForm">
+        <label for="adminLoginPassword">Adgangskode</label>
+        <input type="password" id="adminLoginPassword" name="password" autocomplete="current-password" required>
+        <p id="adminLoginError" class="form-error" hidden></p>
+        <button type="submit" class="btn btn--primary btn--full">Log ind</button>
+      </form>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const closeModal = () => {
+    modal.classList.remove('admin-login-modal--open');
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  modal.querySelector('.admin-login-modal__close').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  modal.querySelector('#adminLoginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    const err = document.getElementById('adminLoginError');
+    err.hidden = true;
+    btn.disabled = true;
+    btn.textContent = 'Logger ind…';
+
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ password: document.getElementById('adminLoginPassword').value }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Login fejlede');
+      window.location.href = '/admin/panel.html';
+    } catch (error) {
+      err.textContent = error.message;
+      err.hidden = false;
+      btn.disabled = false;
+      btn.textContent = 'Log ind';
+    }
+  });
+}
+
+function initAdminLogin() {
+  ensureAdminLoginModal();
+  const modal = document.getElementById('adminLoginModal');
+
+  document.querySelectorAll('.footer__admin-link').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      modal.hidden = false;
+      modal.classList.add('admin-login-modal--open');
+      document.body.style.overflow = 'hidden';
+      const input = document.getElementById('adminLoginPassword');
+      const err = document.getElementById('adminLoginError');
+      err.hidden = true;
+      input.value = '';
+      window.setTimeout(() => input.focus(), 50);
+    });
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAdminLogin);
+} else {
+  initAdminLogin();
+}
