@@ -931,6 +931,16 @@ a {
   text-align: center;
 }
 
+.footer__credit {
+  margin-top: 6px;
+}
+
+.footer__credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .footer__admin {
   margin-top: 10px;
   text-align: center;
