@@ -1,0 +1,17 @@
+{
+  "name": "xtreme-machines",
+  "install": "npm ci",
+  "ports": [
+    {
+      "name": "web",
+      "port": 8765
+    }
+  ],
+  "terminals": [
+    {
+      "name": "Dev server",
+      "command": "npm run dev",
+      "description": "Express dev server med live reload på http://0.0.0.0:8765"
+    }
+  ]
+}

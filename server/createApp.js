@@ -32,8 +32,12 @@ const IS_NETLIFY = process.env.NETLIFY === 'true' || Boolean(process.env.AWS_LAM
 
 const storage = createStorage({ root: ROOT, storageRoot: STORAGE_ROOT });
 
-function createApp({ serveStatic = true } = {}) {
+function createApp({ serveStatic = true, liveReload = false } = {}) {
   const app = express();
+
+  if (liveReload) {
+    app.use(require('connect-livereload')());
+  }
 
   if (IS_PRODUCTION) {
     app.set('trust proxy', 1);
